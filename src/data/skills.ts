@@ -29,6 +29,9 @@ export const skillsData: SkillCategory[] = [
     skills: [
       { name: 'Git' },
       { name: 'EntityFramework' },
+      { name: 'Docker' },
+      { name: 'Redis' },
+      { name: 'RabbitMQ' },
     ],
   },
   {

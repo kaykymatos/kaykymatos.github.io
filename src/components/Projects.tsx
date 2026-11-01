@@ -42,13 +42,22 @@ export const Projects = () => {
               className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white/80 shadow-sm transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:border-purple-500"
             >
               <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-950">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} - imagem do projeto`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain transition-transform duration-500 group-hover:scale-105"
-                />
+                {project.demo ? (
+                  <iframe
+                    src={project.demo}
+                    title={`${project.title} - demonstração ao vivo`}
+                    loading="lazy"
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} - imagem do projeto`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
               </div>
 
               <div className="flex flex-1 flex-col p-6">
