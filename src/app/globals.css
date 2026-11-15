@@ -53,6 +53,41 @@ body {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+@keyframes project-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.project-marquee-track {
+  animation: project-marquee 45s linear infinite;
+}
+
+.project-marquee:hover .project-marquee-track,
+.project-marquee:focus-within .project-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-marquee {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .project-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .project-marquee-set[data-duplicate="true"] {
+    display: none;
+  }
+
+  .project-marquee-set > [role="group"] {
+    scroll-snap-align: start;
+  }
+}
+
 /* Loading animation */
 @keyframes loading {
   0% {
