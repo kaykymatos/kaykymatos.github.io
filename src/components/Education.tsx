@@ -1,31 +1,27 @@
 import { Award, GraduationCap } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 const education = [
   {
     type: "academic",
-    title: "Curso técnico de Análise e Desenvolvimento de Sistemas",
     institution: "Etec Martinho Di Ciero",
     period: "2020 - 2021",
-    description:
-      "Formação abrangente em Análise e Desenvolvimento de Sistemas.",
   },
   {
     type: "academic",
-    title: "Graduação em Análise e Desenvolvimento de Sistemas",
     institution: "Centro Universitário Nossa Senhora do Patrocínio (CEUNSP)",
     period: "2023 - 2024",
-    description:
-      "Formação abrangente em Análise e Desenvolvimento de Sistemas.",
   },
 ];
 
 export const Education = () => {
+  const { t } = useLanguage();
   return (
     <section id="formacao" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-12">
           <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            Formação Acadêmica
+            {t.education.title}
           </span>
         </h2>
 
@@ -46,11 +42,15 @@ export const Education = () => {
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+              <h3 className="text-xl font-bold mb-2">
+                {t.education.entries[index].title}
+              </h3>
               <p className="dark:text-purple-400 text-purple-900 mb-4">
                 {item.institution}
               </p>
-              <p className="dark:text-gray-400 text-dark">{item.description}</p>
+              <p className="dark:text-gray-400 text-dark">
+                {t.education.entries[index].description}
+              </p>
             </div>
           ))}
         </div>

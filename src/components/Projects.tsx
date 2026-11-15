@@ -3,12 +3,11 @@ import eestockImage from "../assets/projects/eestock.png";
 import simulInvest from "../assets/projects/SimulInvestLogo.png";
 import Image from "next/image";
 import { Github } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 const projects = [
   {
     title: "E-ESTOCK",
-    description:
-      "Projeto criado durante o curso de análise e desenvolvimento de sistemas, utilizando ASP.NET com arquitetura MVC e Bootstrap.",
     image: eestockImage,
     tech: ["ASPNET.CORE", "C#", "SQLServer"],
     demo: null,
@@ -16,8 +15,6 @@ const projects = [
   },
   {
     title: "Simulinvest",
-    description:
-      "O SimuleInvest é um simulador de investimentos em Angular que permite ao usuário calcular e visualizar facilmente a evolução de investimentos, inserindo parâmetros como valor inicial, aporte mensal, taxa de juros e duração. A ferramenta, com interface intuitiva, foi implantada na plataforma Render.",
     image: simulInvest,
     tech: ["Angular", "TypeScript"],
     demo: "https://simuleinvest.onrender.com/",
@@ -26,12 +23,13 @@ const projects = [
 ];
 
 export const Projects = () => {
+  const { t } = useLanguage();
   return (
     <section id="projetos" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-12">
           <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            Projetos
+            {t.projects.title}
           </span>
         </h2>
 
@@ -45,14 +43,14 @@ export const Projects = () => {
                 {project.demo ? (
                   <iframe
                     src={project.demo}
-                    title={`${project.title} - demonstração ao vivo`}
+                    title={`${project.title} - ${t.projects.entries[index].demoTitle}`}
                     loading="lazy"
                     className="h-full w-full border-0"
                   />
                 ) : (
                   <Image
                     src={project.image}
-                    alt={`${project.title} - imagem do projeto`}
+                    alt={`${project.title} - ${t.projects.entries[index].imageAlt}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain transition-transform duration-500 group-hover:scale-105"
@@ -63,7 +61,7 @@ export const Projects = () => {
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
                 <p className="dark:text-gray-300 text-gray-700 mb-5 leading-relaxed">
-                  {project.description}
+                  {t.projects.entries[index].description}
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -86,7 +84,7 @@ export const Projects = () => {
                       className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2.5 font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
                     >
                       <ExternalLink size={18} aria-hidden="true" />
-                      Acessar projeto
+                      {t.projects.visit}
                     </a>
                   )}
                   {project.github && (
@@ -97,7 +95,7 @@ export const Projects = () => {
                       className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 font-semibold text-gray-800 transition-colors hover:border-blue-400 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 dark:border-gray-700 dark:text-gray-200 dark:hover:border-blue-400 dark:hover:text-blue-300"
                     >
                       <Github size={18} aria-hidden="true" />
-                      Código
+                      {t.projects.code}
                     </a>
                   )}
                 </div>

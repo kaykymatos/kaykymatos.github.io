@@ -1,14 +1,16 @@
 import { Brain, Code, Users } from "lucide-react";
 import { skillsData } from "../data/skills";
 import { SkillIcon } from "./SkillIcon";
+import { useLanguage } from "./LanguageProvider";
 
 export const Skills = () => {
+  const { t } = useLanguage();
   return (
     <section id="habilidades" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-12">
           <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            Habilidades
+            {t.skills.title}
           </span>
         </h2>
 
@@ -27,7 +29,11 @@ export const Skills = () => {
                   <Code className="text-blue-500" size={24} />
                 )}
                 <h3 className="text-xl font-bold">
-                  {category.title}
+                  {
+                    t.skills.categories[
+                      category.title as keyof typeof t.skills.categories
+                    ]
+                  }
                 </h3>
               </div>
               <ul className="flex flex-wrap gap-3">
@@ -40,7 +46,11 @@ export const Skills = () => {
                       name={skill.name}
                       className="text-blue-700 dark:text-blue-400"
                     />
-                    {skill.name}
+                    {
+                      t.skills.names[
+                        skill.name as keyof typeof t.skills.names
+                      ] ?? skill.name
+                    }
                   </li>
                 ))}
               </ul>

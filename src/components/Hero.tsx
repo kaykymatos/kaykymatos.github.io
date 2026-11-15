@@ -1,6 +1,8 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { useLanguage } from "./LanguageProvider";
 
 export const Hero = () => {
+  const { t } = useLanguage();
   return (
     <section
       id="sobre"
@@ -8,20 +10,18 @@ export const Hero = () => {
     >
       <div className="max-w-3xl mx-auto text-center">
         <p className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-700 dark:text-blue-300 mb-6">
-          Back-end · C# · .NET · Agentes de IA
+          {t.hero.specialization}
         </p>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
           <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            Olá, eu sou
+            {t.hero.greeting}
           </span>
           <br />
           <span className="dark:text-white text-gray-950">Kayky Matos</span>
         </h1>
 
         <p className="dark:text-gray-400 text-gray-700 text-lg leading-relaxed mb-8">
-          Analista de Sistemas na CI&T, com foco no desenvolvimento back-end
-          utilizando C# e .NET, com conhecimentos em Inteligência Artificial e
-          criação de agentes com Microsoft Foundry.
+          {t.hero.description}
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 mb-8">
@@ -29,13 +29,13 @@ export const Hero = () => {
             href="#projetos"
             className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
           >
-            Ver projetos
+            {t.hero.projects}
           </a>
           <a
             href="#contato"
             className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-800 transition-colors hover:border-blue-400 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-gray-700 dark:text-gray-200 dark:hover:text-blue-300"
           >
-            Entrar em contato
+            {t.hero.contact}
           </a>
         </div>
 
