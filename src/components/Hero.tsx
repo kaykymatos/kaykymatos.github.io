@@ -1,63 +1,96 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+"use client";
+
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { links } from "@/data/content";
 import { useLanguage } from "./LanguageProvider";
 
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
+
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { t, c } = useLanguage();
+
   return (
     <section
       id="sobre"
-      className="min-h-screen flex items-center justify-center px-4 py-28 sm:px-6"
+      className="shell flex min-h-svh flex-col justify-between gap-8 pb-8 pt-24"
     >
-      <div className="max-w-3xl mx-auto text-center">
-        <p className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-700 dark:text-blue-300 mb-6">
-          {t.hero.specialization}
-        </p>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-          <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            {t.hero.greeting}
+      <p className="label arrive" style={delay(100)}>
+        {t.hero.specialization}
+      </p>
+
+      {/* Capped by height too, so the actions stay on the first screen. */}
+      <h1 className="display text-[clamp(4.5rem,min(19vw,26svh),16rem)]">
+        <span className="line-mask">
+          <span>Kayky</span>
+        </span>{" "}
+        <span className="line-mask">
+          <span style={delay(90)}>
+            Matos<span className="text-signal">.</span>
           </span>
-          <br />
-          <span className="dark:text-white text-gray-950">Kayky Matos</span>
-        </h1>
+        </span>
+      </h1>
 
-        <p className="dark:text-gray-400 text-gray-700 text-lg leading-relaxed mb-8">
-          {t.hero.description}
-        </p>
+      <div>
+        <div className="draw mb-8 h-px bg-ink/30" style={delay(250)} />
 
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
-          <a
-            href="#projetos"
-            className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <p
+            className="arrive max-w-xl text-balance text-3xl font-medium leading-[1.12] tracking-[-0.025em] sm:text-4xl lg:col-span-6"
+            style={delay(300)}
           >
-            {t.hero.projects}
-          </a>
-          <a
-            href="#contato"
-            className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-800 transition-colors hover:border-blue-400 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-gray-700 dark:text-gray-200 dark:hover:text-blue-300"
-          >
-            {t.hero.contact}
-          </a>
-        </div>
+            {c.statement}
+          </p>
 
-        <div className="flex justify-center gap-3">
-          <a
-            href="https://github.com/kaykymatos"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="rounded-full border border-blue-200 bg-blue-100 p-3 text-blue-800 transition-colors hover:bg-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+          <div className="arrive lg:col-span-4" style={delay(400)}>
+            <p className="max-w-prose leading-relaxed text-muted">
+              {t.hero.description}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#projetos"
+                className="press inline-flex min-h-12 items-center gap-2 bg-ink px-5 font-medium text-paper hover:bg-signal hover:text-on-signal"
+              >
+                {t.hero.projects}
+                <ArrowDown size={17} aria-hidden="true" />
+              </a>
+              <a
+                href="#contato"
+                className="press inline-flex min-h-12 items-center border border-line px-5 font-medium hover:border-ink"
+              >
+                {t.hero.contact}
+              </a>
+            </div>
+          </div>
+
+          <dl
+            className="arrive flex gap-10 lg:col-span-2 lg:flex-col lg:gap-6"
+            style={delay(500)}
           >
-            <FaGithub size={20} aria-hidden="true" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/kayky-matos-santana-0911991a6/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="rounded-full border border-blue-200 bg-blue-100 p-3 text-blue-800 transition-colors hover:bg-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
-          >
-            <FaLinkedin size={20} aria-hidden="true" />
-          </a>
+            <div>
+              <dt className="label">{c.now}</dt>
+              <dd className="mt-1 text-sm">{c.nowRole}</dd>
+            </div>
+            <div>
+              <dt className="label">Links</dt>
+              <dd className="mt-1 flex flex-col text-sm">
+                {[
+                  ["GitHub", links.github],
+                  ["LinkedIn", links.linkedin],
+                ].map(([name, href]) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="press group inline-flex min-h-11 items-center gap-1 hover:text-signal"
+                  >
+                    {name}
+                    <ArrowUpRight size={14} className="nudge" aria-hidden="true" />
+                  </a>
+                ))}
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

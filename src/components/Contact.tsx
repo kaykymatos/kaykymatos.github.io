@@ -1,36 +1,56 @@
-import { ArrowUpRight, Link2 } from "lucide-react";
+"use client";
+
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { links } from "@/data/content";
 import { useLanguage } from "./LanguageProvider";
 
 export const Contact = () => {
-  const { t } = useLanguage();
-  return (
-    <section id="contato" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            {t.contact.title}
-          </span>
-        </h2>
+  const { t, c } = useLanguage();
 
-        <div className="max-w-2xl mx-auto p-8 sm:p-10 text-center dark:bg-gray-900/50 bg-gray-300 backdrop-blur-lg rounded-xl border border-gray-800 hover:border-purple-500 transition-colors">
-          <div className="w-14 h-14 mx-auto mb-5 bg-blue-500/20 rounded-full flex items-center justify-center">
-            <Link2 className="text-blue-400" size={28} />
-          </div>
-          <h3 className="text-2xl font-bold mb-3">{t.contact.heading}</h3>
-          <p className="dark:text-gray-400 text-gray-800 mb-8">
+  return (
+    <footer id="contato" className="border-t border-line bg-raised">
+      <div className="shell flex min-h-[80svh] flex-col justify-between gap-16 pb-8 pt-24">
+        <div>
+          <p className="label mb-6">05 — {t.contact.title}</p>
+          <h2 className="display text-balance text-[clamp(3.5rem,12vw,10rem)]">
+            {c.closing}
+          </h2>
+          <p className="mt-8 max-w-md leading-relaxed text-muted">
             {t.contact.description}
           </p>
+        </div>
+
+        <ul className="border-t border-line">
+          {[
+            [t.contact.link, links.linktree],
+            ["LinkedIn", links.linkedin],
+            ["GitHub", links.github],
+          ].map(([name, href]) => (
+            <li key={href} className="border-b border-line">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press group flex items-center justify-between py-5 text-3xl font-medium tracking-[-0.025em] hover:text-signal sm:text-5xl"
+              >
+                {name}
+                <ArrowUpRight className="nudge size-7 sm:size-9" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center justify-between gap-4">
+          <p className="label">Kayky Matos</p>
           <a
-            href="https://linktr.ee/kaykymatos"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg hover:opacity-90 transition-opacity font-medium"
+            href="#sobre"
+            className="press label inline-flex min-h-11 items-center gap-2 hover:text-ink"
           >
-            {t.contact.link}
-            <ArrowUpRight size={20} />
+            {c.backToTop}
+            <ArrowUp size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
-    </section>
+    </footer>
   );
 };

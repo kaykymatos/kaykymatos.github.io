@@ -1,62 +1,115 @@
-import { Briefcase } from "lucide-react";
+"use client";
+
+import { axis, roles } from "@/data/content";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 import { useLanguage } from "./LanguageProvider";
 
+const span = axis.end - axis.start;
+const years = Array.from({ length: span }, (_, i) => axis.start + i);
+const percent = (value: number) => `${(value / span) * 100}%`;
+
 export const Experience = () => {
-  const { t } = useLanguage();
-  const companies = ["CI&T", "Senior Sistemas S/A", "Tecklink"];
+  const { t, c } = useLanguage();
+  const entries = t.experience.entries;
+
   return (
-    <section id="experiencia" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            {t.experience.title}
-          </span>
-        </h2>
+    <section id="experiencia" className="shell py-24 sm:py-32">
+      <SectionHeading index="01" title={t.experience.title} />
 
-        <div className="relative">
-          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 bg-gradient-to-b from-blue-500 to-purple-600"></div>
-
-          {t.experience.entries.map((exp, index) => (
-            <div
-              key={index}
-              className={`relative flex flex-col md:flex-row gap-8 mb-12 ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              }`}
-            >
-              <div className="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-8 h-8 dark:bg-gray-900 bg-white rounded-full border-4 border-purple-600 z-10"></div>
-
-              <div className="md:w-1/2"></div>
-
-              <div
-                className={`md:w-1/2 p-6 dark:bg-gray-900/50 bg-gray-300 backdrop-blur-lg rounded-xl border border-gray-800 ${
-                  index % 2 === 0 ? "md:pr-12" : "md:pl-12"
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <Briefcase className="text-purple-500" />
-                  <span className="dark:text-blue-400 text-blue-700">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold mb-2">{exp.role}</h3>
-                <p className="dark:text-purple-400 text-purple-900 mb-4">
-                  {companies[index]}
-                </p>
-                <p className="dark:text-gray-400 text-dark mb-4">
-                  {exp.description}
-                </p>
-
-                <ul className="list-disc list-inside dark:text-gray-400 text-dark">
-                  {exp.achievements.map((achievement, i) => (
-                    <li key={i}>{achievement}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+      {/* Trace waterfall: oldest first, so time flows down and to the right. */}
+      <figure aria-label={c.timeline} className="mb-20 sm:mb-28">
+        <div className="label mb-3 grid grid-cols-6 border-b border-line pb-2" aria-hidden="true">
+          {years.map((year) => (
+            <span key={year}>
+              <span className="sm:hidden">’{String(year).slice(2)}</span>
+              <span className="hidden sm:inline">{year}</span>
+            </span>
           ))}
         </div>
-      </div>
+        <ol>
+          {roles
+            .map((role, index) => ({ role, entry: entries[index], index }))
+            .reverse()
+            .map(({ role, entry, index }, row) => (
+              <li key={role.id} className="border-b border-line">
+                <a href={`#role-${role.id}`} className="group block py-3">
+                  <div
+                    style={{
+                      marginLeft: percent(role.from - axis.start),
+                      width: percent(role.to - role.from),
+                    }}
+                  >
+                    <Reveal delay={row * 120}>
+                      <div
+                        className={`h-2.5 transition-colors duration-150 ${
+                          index === 0
+                            ? "bg-signal"
+                            : "bg-ink/35 group-hover:bg-ink"
+                        }`}
+                      />
+                    </Reveal>
+                  </div>
+                  <div
+                    className="mt-2 flex flex-wrap items-baseline gap-x-3 text-sm"
+                    style={{
+                      // The newest span starts far right: align its label to the end.
+                      justifyContent: index === 0 ? "flex-end" : "flex-start",
+                      paddingLeft: index === 0 ? 0 : percent(role.from - axis.start),
+                    }}
+                  >
+                    <span className="font-medium">{role.company}</span>
+                    <span className="label">
+                      {index === 0 ? `2025 → ${c.today}` : entry.period}
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+        </ol>
+      </figure>
+
+      <ol>
+        {entries.map((entry, index) => {
+          const role = roles[index];
+          return (
+            <li
+              key={role.id}
+              id={`role-${role.id}`}
+              className="grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:gap-8 lg:py-14"
+            >
+              <div className="lg:col-span-4">
+                <p className="label">{entry.period}</p>
+                <p className="mt-2 text-lg font-medium">{role.company}</p>
+              </div>
+              <div className="lg:col-span-8">
+                <h3 className="text-balance text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                  {entry.role}
+                </h3>
+                <p className="mt-4 max-w-[62ch] leading-relaxed text-muted">
+                  {entry.description}
+                </p>
+                <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+                  {entry.achievements.map((achievement) => (
+                    <li
+                      key={achievement}
+                      className="border-t border-line py-3 text-sm leading-relaxed"
+                    >
+                      {achievement}
+                    </li>
+                  ))}
+                </ul>
+                {role.stack.length > 0 && (
+                  <p className="label mt-5">
+                    <span className="sr-only">{c.stack}: </span>
+                    {role.stack.join("  /  ")}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 };

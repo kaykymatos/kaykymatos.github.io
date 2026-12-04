@@ -1,110 +1,257 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Tokens ─────────────────────────────────────────────── */
 :root {
   color-scheme: light;
+  --paper: #f2f0ea;
+  --raised: #e9e6dd;
+  --ink: #151614;
+  --muted: #55574f;
+  --line: rgb(21 22 20 / 0.14);
+  --signal: #b23c0c;
+  --on-signal: #fff8f3;
 }
 
 :root.dark {
   color-scheme: dark;
+  --paper: #0d0e0d;
+  --raised: #151715;
+  --ink: #ecebe5;
+  --muted: #9b9e96;
+  --line: rgb(236 235 229 / 0.13);
+  --signal: #ff6a3d;
+  --on-signal: #170904;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-body {
-  @apply bg-black text-white;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-900;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-blue-500 to-purple-600 rounded-full;
-}
-
-/* Glassmorphism */
-.glass {
-  @apply bg-white/10 backdrop-blur-lg;
-}
-
-/* Animations */
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
+/* ── Base ───────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 5rem;
   }
-  50% {
-    opacity: 0.5;
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
   }
 }
 
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Theme swaps are instant: no half-way colours. */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
 }
 
-@keyframes project-marquee {
-  to {
-    transform: translateX(-50%);
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  /* Pressable: instant, subtle feedback. */
+  .press {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  /* Arrow that nudges toward where the link goes. */
+  .nudge {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .nudge {
+      transform: translate(3px, -3px);
+    }
   }
 }
 
-.project-marquee-track {
-  animation: project-marquee 45s linear infinite;
+/* ── Hero entrance: one sequence, once, CSS only ────────── */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
 }
 
-.project-marquee:hover .project-marquee-track,
-.project-marquee:focus-within .project-marquee-track {
-  animation-play-state: paused;
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders and tight tracking */
+  padding-block: 0.04em 0.1em;
+  margin-block: -0.04em -0.1em;
+}
+
+.line-mask > span {
+  display: block;
+  animation: rise 600ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+.arrive {
+  animation: arrive 500ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+.draw {
+  transform-origin: left;
+  animation: draw 600ms var(--ease-in-out) var(--delay, 0ms) both;
+}
+
+/* ── Scroll reveal (only armed by JS, so content never depends on it) ── */
+[data-reveal="wipe"] {
+  transition: clip-path 600ms var(--ease-in-out) var(--delay, 0ms);
+}
+
+[data-reveal="wipe"][data-state="hidden"] {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+[data-reveal="wipe"][data-state="shown"] {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── The trace: page progress, driven by scroll off the main thread ── */
+.trace {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .trace {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--signal);
+    transform-origin: left;
+    animation: draw linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+}
+
+/* ── Mobile menu: enter 200ms, leave faster ─────────────── */
+.menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    visibility 0s 150ms;
+}
+
+.menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+/* ── Reduced motion: keep fades, drop movement ──────────── */
 @media (prefers-reduced-motion: reduce) {
-  .project-marquee {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
+  .line-mask > span,
+  .arrive,
+  .draw {
+    animation: appear 200ms ease both;
   }
 
-  .project-marquee-track {
-    animation: none;
-    transform: none;
+  .press:active,
+  .nudge,
+  .menu {
+    transform: none !important;
   }
 
-  .project-marquee-set[data-duplicate="true"] {
+  [data-reveal="wipe"][data-state="hidden"] {
+    clip-path: none;
+  }
+
+  .trace {
     display: none;
   }
-
-  .project-marquee-set > [role="group"] {
-    scroll-snap-align: start;
-  }
-}
-
-/* Loading animation */
-@keyframes loading {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-button{
-  cursor: pointer;
-}
-
-a{
-  cursor: pointer;
-}
-.loading {
-  animation: loading 1s linear infinite;
 }
