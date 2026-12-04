@@ -1,14 +1,11 @@
-import { Award, GraduationCap } from "lucide-react";
+"use client";
+
+import { SectionHeading } from "./SectionHeading";
 import { useLanguage } from "./LanguageProvider";
 
 const education = [
+  { institution: "Etec Martinho Di Ciero", period: "2020 - 2021" },
   {
-    type: "academic",
-    institution: "Etec Martinho Di Ciero",
-    period: "2020 - 2021",
-  },
-  {
-    type: "academic",
     institution: "Centro Universitário Nossa Senhora do Patrocínio (CEUNSP)",
     period: "2023 - 2024",
   },
@@ -16,45 +13,27 @@ const education = [
 
 export const Education = () => {
   const { t } = useLanguage();
+
   return (
-    <section id="formacao" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            {t.education.title}
-          </span>
-        </h2>
+    <section id="formacao" className="shell py-24 sm:py-32">
+      <SectionHeading index="04" title={t.education.title} />
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 md:grid-cols-2 gap-8">
-          {education.map((item, index) => (
-            <div
-              key={index}
-              className="p-6 dark:bg-gray-900/50 bg-white/80 backdrop-blur-lg rounded-xl border border-gray-200 dark:border-gray-800 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                {item.type === "academic" ? (
-                  <GraduationCap className="text-purple-500" size={24} />
-                ) : (
-                  <Award className="text-blue-500" size={24} />
-                )}
-                <span className="dark:text-gray-400 text-black">
-                  {item.period}
-                </span>
-              </div>
-
-              <h3 className="text-xl font-bold mb-2">
+      <ol>
+        {education.map((item, index) => (
+          <li
+            key={item.institution}
+            className="grid gap-3 border-t border-line py-8 lg:grid-cols-12 lg:gap-8"
+          >
+            <p className="label lg:col-span-4">{item.period}</p>
+            <div className="lg:col-span-8">
+              <h3 className="text-balance text-2xl font-medium tracking-[-0.02em]">
                 {t.education.entries[index].title}
               </h3>
-              <p className="dark:text-purple-400 text-purple-900 mb-4">
-                {item.institution}
-              </p>
-              <p className="dark:text-gray-400 text-dark">
-                {t.education.entries[index].description}
-              </p>
+              <p className="mt-2 text-muted">{item.institution}</p>
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };

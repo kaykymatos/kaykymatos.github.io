@@ -1,132 +1,166 @@
+"use client";
+
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
 
-export const Header = ({
-  darkMode,
-  toggleDarkMode,
-}: {
-  darkMode: boolean;
-  toggleDarkMode: () => void;
-}) => {
+const locales: Locale[] = ["pt", "en", "es"];
+const localeNames = { pt: "Português", en: "English", es: "Español" };
+
+const toggleTheme = () => {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  const dark = root.classList.toggle("dark");
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", dark ? "#0d0e0d" : "#f2f0ea");
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch {}
+  // Force a style flush, then give transitions back.
+  void root.offsetHeight;
+  root.classList.remove("theme-switching");
+};
+
+export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { locale, setLocale, t } = useLanguage();
+  const [active, setActive] = useState("");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const { locale, setLocale, t, c } = useLanguage();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const menuItems = [
-    { id: "sobre", label: t.header.nav[0] },
+  // Order follows the page; labels keep the indexes of `t.header.nav`.
+  const items = [
     { id: "experiencia", label: t.header.nav[1] },
     { id: "projetos", label: t.header.nav[2] },
-    { id: "formacao", label: t.header.nav[3] },
     { id: "habilidades", label: t.header.nav[4] },
+    { id: "formacao", label: t.header.nav[3] },
     { id: "contato", label: t.header.nav[5] },
   ];
 
-  const languageSelector = (
-    <select
-      aria-label={t.header.language}
-      value={locale}
-      onChange={(event) => setLocale(event.target.value as "pt" | "en" | "es")}
-      className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
-    >
-      <option value="pt">🇧🇷 Português</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="es">🇪🇸 Español</option>
-    </select>
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      // A thin band in the upper part of the viewport decides the section.
+      { rootMargin: "-35% 0px -64% 0px" },
+    );
+    document
+      .querySelectorAll("section[id], footer[id]")
+      .forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
+
+  const languages = (
+    <div role="group" aria-label={t.header.language} className="flex">
+      {locales.map((code) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          title={localeNames[code]}
+          aria-pressed={locale === code}
+          onClick={() => setLocale(code)}
+          className="press label min-h-11 min-w-9 uppercase aria-pressed:text-ink aria-pressed:underline aria-pressed:decoration-signal aria-pressed:decoration-2 aria-pressed:underline-offset-8"
+        >
+          {code}
+        </button>
+      ))}
+    </div>
   );
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMenuOpen(false);
-    }
-  };
-
   return (
-    <header
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "dark:bg-gray-950/80 bg-white/80 backdrop-blur-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
-          <a
-            href="#sobre"
-            className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent"
-            aria-label={t.header.home}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        {c.skip}
+      </a>
+      <div className="shell flex h-16 items-center justify-between gap-4">
+        <a
+          href="#sobre"
+          aria-label={t.header.home}
+          onClick={() => setIsMenuOpen(false)}
+          className="press flex min-h-11 items-center gap-2.5 font-semibold tracking-tight"
+        >
+          <span className="size-2 bg-signal" aria-hidden="true" />
+          Kayky Matos
+        </a>
+
+        <nav className="hidden items-center gap-7 lg:flex">
+          {items.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={active === item.id ? "location" : undefined}
+              className="press py-2 text-sm text-muted hover:text-ink aria-[current]:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <div className="hidden sm:block">{languages}</div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={c.theme}
+            title={c.theme}
+            className="press grid size-11 place-items-center text-muted hover:text-ink"
           >
-            Kayky Matos
-          </a>
-
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-            {menuItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="dark:text-gray-300 text-gray-700 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
-            {languageSelector}
-            <button
-              onClick={toggleDarkMode}
-              aria-label={darkMode ? t.header.lightMode : t.header.darkMode}
-              title={darkMode ? t.header.lightMode : t.header.darkMode}
-              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
-            >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          </div>
-
-          <div className="md:hidden flex items-center">
-            {languageSelector}
-            <button
-              onClick={toggleDarkMode}
-              aria-label={darkMode ? t.header.lightMode : t.header.darkMode}
-              title={darkMode ? t.header.lightMode : t.header.darkMode}
-              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors mr-2"
-            >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? t.header.closeMenu : t.header.openMenu}
-              aria-expanded={isMenuOpen}
-              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+            <Sun size={18} className="hidden dark:block" aria-hidden="true" />
+            <Moon size={18} className="dark:hidden" aria-hidden="true" />
+          </button>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? t.header.closeMenu : t.header.openMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls="menu"
+            className="press grid size-11 place-items-center lg:hidden"
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full border-t border-gray-200 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/95">
-          <div className="px-4 py-2">
-            {menuItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left py-3 text-gray-700 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400 transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+      <nav
+        id="menu"
+        data-open={isMenuOpen}
+        className="menu absolute inset-x-0 top-full border-b border-line bg-paper lg:hidden"
+      >
+        <div className="shell pb-4">
+          {items.map((item, index) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => setIsMenuOpen(false)}
+              className="press flex items-baseline gap-4 border-b border-line py-4 text-2xl tracking-tight"
+            >
+              <span className="label">0{index + 1}</span>
+              {item.label}
+            </a>
+          ))}
+          <div className="pt-3 sm:hidden">{languages}</div>
         </div>
-      )}
+      </nav>
     </header>
   );
 };
