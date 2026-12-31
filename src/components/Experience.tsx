@@ -1,6 +1,7 @@
 "use client";
 
 import { axis, roles } from "@/data/content";
+import { CareerTree } from "./CareerTree";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { useLanguage } from "./LanguageProvider";
@@ -86,6 +87,9 @@ export const Experience = () => {
                 <h3 className="text-balance text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                   {entry.role}
                 </h3>
+                {"progression" in entry && (
+                  <CareerTree company={role.company} steps={entry.progression} />
+                )}
                 <p className="mt-4 max-w-[62ch] leading-relaxed text-muted">
                   {entry.description}
                 </p>

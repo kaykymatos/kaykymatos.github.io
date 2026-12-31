@@ -2,9 +2,9 @@ export type Locale = "pt" | "en" | "es";
 
 export const translations = {
   pt: {
-    pageTitle: "Kayky – Analista de Sistemas Júnior | Back-end C#",
+    pageTitle: "Kayky – Analista de Sistemas Pleno | Back-end C#",
     metaDescription:
-      "Portfólio de Kayky, Analista de Sistemas Júnior na CI&T com foco em desenvolvimento back-end com C# e estudando Inteligência Artificial.",
+      "Portfólio de Kayky, Analista de Sistemas Pleno na CI&T com foco em desenvolvimento back-end com C# e estudando Inteligência Artificial.",
     header: {
       nav: ["Quem Sou", "Experiência", "Projetos", "Formação", "Habilidades", "Contato"],
       language: "Idioma",
@@ -24,7 +24,11 @@ export const translations = {
       entries: [
         {
           period: "Julho de 2025 - Atual",
-          role: "Analista de Sistemas Júnior",
+          role: "Analista de Sistemas Pleno",
+          progression: [
+            { level: "Júnior", date: "Jul 2025" },
+            { level: "Pleno", date: "Dez 2026" },
+          ],
           description:
             "Atuação no desenvolvimento e na manutenção de soluções back-end com C# e .NET, com foco em microsserviços e arquiteturas distribuídas. Implementação de soluções e funcionalidades alinhadas aos requisitos do negócio.",
           achievements: [
@@ -115,9 +119,9 @@ export const translations = {
     },
   },
   en: {
-    pageTitle: "Kayky – Junior Systems Analyst | Back-end C#",
+    pageTitle: "Kayky – Mid-level Systems Analyst | Back-end C#",
     metaDescription:
-      "Portfolio of Kayky, a Junior Systems Analyst at CI&T focused on back-end development with C# and studying Artificial Intelligence.",
+      "Portfolio of Kayky, a Mid-level Systems Analyst at CI&T focused on back-end development with C# and studying Artificial Intelligence.",
     header: {
       nav: ["About", "Experience", "Projects", "Education", "Skills", "Contact"],
       language: "Language",
@@ -137,7 +141,11 @@ export const translations = {
       entries: [
         {
           period: "July 2025 - Present",
-          role: "Junior Systems Analyst",
+          role: "Mid-level Systems Analyst",
+          progression: [
+            { level: "Junior", date: "Jul 2025" },
+            { level: "Mid-level", date: "Dec 2026" },
+          ],
           description:
             "Developing and maintaining back-end solutions with C# and .NET, focusing on microservices and distributed architectures. Implementing solutions and features aligned with business requirements.",
           achievements: [
@@ -228,9 +236,9 @@ export const translations = {
     },
   },
   es: {
-    pageTitle: "Kayky – Analista de Sistemas Júnior | Back-end C#",
+    pageTitle: "Kayky – Analista de Sistemas Semi Senior | Back-end C#",
     metaDescription:
-      "Portafolio de Kayky, Analista de Sistemas Júnior en CI&T, enfocado en desarrollo back-end con C# y en Inteligencia Artificial.",
+      "Portafolio de Kayky, Analista de Sistemas Semi Senior en CI&T, enfocado en desarrollo back-end con C# y en Inteligencia Artificial.",
     header: {
       nav: ["Sobre mí", "Experiencia", "Proyectos", "Formación", "Habilidades", "Contacto"],
       language: "Idioma",
@@ -250,7 +258,11 @@ export const translations = {
       entries: [
         {
           period: "Julio de 2025 - Actualidad",
-          role: "Analista de Sistemas Júnior",
+          role: "Analista de Sistemas Semi Senior",
+          progression: [
+            { level: "Junior", date: "Jul 2025" },
+            { level: "Semi Senior", date: "Dic 2026" },
+          ],
           description:
             "Desarrollo y mantenimiento de soluciones back-end con C# y .NET, con foco en microservicios y arquitecturas distribuidas. Implementación de soluciones y funcionalidades alineadas con los requisitos del negocio.",
           achievements: [
